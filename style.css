@@ -292,38 +292,47 @@ body {
 
 /* Responsividade (Tablet e Mobile) */
 @media (max-width: 768px) {
-  .intro__blob {
-    width: 100%;
-    height: 55%;
-    top: auto;
-    bottom: 0;
-    right: 0;
-    border-radius: 40px 40px 0 0;
+  /* Respiro superior para o título não encostar no topo da tela */
+  .hero {
+    padding-top: clamp(48px, 10vh, 80px);
+    padding-bottom: 36px;
   }
 
-  .intro__grid {
-    grid-template-columns: 1fr;
-    text-align: center;
-    gap: 36px;
+  /* Espaço entre os botões de ação e o avatar/imagem central */
+  .hero__actions,
+  .hero__cta-group {
+    margin-bottom: 28px;
+    gap: 12px;
   }
 
-  .intro__quote,
-  .intro__summary {
-    margin-left: auto;
-    margin-right: auto;
+  /* Respiro acima e abaixo do avatar no celular */
+  .hero__avatar,
+  .hero__media,
+  .hero img {
+    margin-top: 16px;
+    margin-bottom: 32px;
   }
 
-  .intro__actions {
-    justify-content: center;
+  /* Espaçamento interno e entre textos no bloco verde */
+  .hero__intro-card,
+  .hero__panel,
+  .hero-green,
+  [class*="hero"] [class*="green"],
+  [class*="hero"] [class*="cta-box"] {
+    padding: 32px 22px;
+    margin-top: 24px;
   }
 
-  .intro__right {
-    padding-left: 0;
-    padding-top: 20px;
+  .hero h2,
+  .hero h3 {
+    margin-bottom: 10px;
+    line-height: 1.25;
   }
 
-  .intro__cards {
-    grid-template-columns: 1fr;
+  .hero p {
+    margin-top: 12px;
+    margin-bottom: 24px;
+    line-height: 1.6;
   }
 }
 
