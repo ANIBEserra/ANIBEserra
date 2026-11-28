@@ -291,7 +291,7 @@ body {
 }
 
 /* Responsividade (Tablet e Mobile) */
-@media (max-width: 768px) {
+@media (max-width: 1064px) {
   .intro__blob {
     width: 100%;
     height: 55%;
