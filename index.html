@@ -10,69 +10,93 @@
 </head>
 <body>
 
-    <!-- SEÇÃO HERO / INTRO -->
+    <!-- SEÇÃO HERO / INTRO (Layout Assimétrico com Forma Orgânica e Cards) -->
     <section class="intro" id="inicio">
-      <div class="intro__bg" aria-hidden="true">
-        <span class="intro__glow intro__glow--a"></span>
-        <span class="intro__glow intro__glow--b"></span>
-        <span class="intro__glow intro__glow--c"></span>
-      </div>
+      <!-- Forma orgânica em gradiente verde esmeralda na direita -->
+      <div class="intro__blob" aria-hidden="true"></div>
 
-      <!-- Imagem de Perfil / Avatar Central -->
-      <div class="intro__visual" aria-hidden="true">
-        <div class="avatar">
-          <img src="https://raw.githubusercontent.com/ANIBEserra/ANIBEserra/main/Icons/mon-avatar.png" alt="MonAvatar" class="avatar__img">
+      <div class="intro__container">
+        <!-- Grid Principal: Esquerda | Avatar Central | Direita -->
+        <div class="intro__grid">
+          
+          <!-- Lado Esquerdo (Fundo Escuro) -->
+          <div class="intro__left">
+            <p class="intro__role-tag">Data &amp; AI Engineer · Cientista de Dados</p>
+            <h1 class="intro__name">ANNA BEATRIZ BESERRA</h1>
+            <div class="intro__actions">
+              <a class="btn btn--emerald" href="#contato">Entrar em contato</a>
+              <a class="btn btn--outline-light" href="assets/cv/Curriculo.pdf" download>Currículo ↓</a>
+            </div>
+          </div>
+
+          <!-- Centro: Avatar 3D / Ilustração -->
+          <div class="intro__visual">
+            <div class="avatar">
+              <img src="https://raw.githubusercontent.com/ANIBEserra/ANIBEserra/main/Icons/mon-avatar.png" alt="Avatar Anibe Serra" class="avatar__img">
+            </div>
+          </div>
+
+          <!-- Lado Direito (Sobre a forma orgânica verde) -->
+          <div class="intro__right">
+            <h2 class="intro__know-title">CONHEÇA MEU TRABALHO</h2>
+            <p class="intro__know-subtitle">OLÁ, EU SOU A ANIBE SERRA.</p>
+            <p class="intro__summary">
+              Sou engenheira de dados focada em construir soluções robustas de ponta a ponta: pipelines automatizados, modelagem eficiente em nuvem e dashboards analíticos que geram valor real ao negócio.
+            </p>
+            <a class="btn btn--dark-outline" href="#sobre">Sobre mim &rsaquo;</a>
+          </div>
+
+        </div>
+
+        <!-- 3 Cards de Pilares / Especialidades na Base da Hero -->
+        <div class="intro__cards">
+          
+          <!-- Card 1 -->
+          <article class="hero-pillar-card">
+            <div class="pillar-card__content">
+              <h3>Pipelines &amp; ETL</h3>
+              <p>Arquitetura e automação de fluxos de ingestão e processamento de grandes volumes de dados.</p>
+              <a href="#projetos" class="pillar-card__link">Ver projetos &rsaquo;</a>
+            </div>
+            <div class="pillar-card__icon">
+              <i class="fas fa-network-wired"></i>
+            </div>
+          </article>
+
+          <!-- Card 2 -->
+          <article class="hero-pillar-card">
+            <div class="pillar-card__content">
+              <h3>Cloud &amp; BigQuery</h3>
+              <p>Modelagem analítica, SQL avançado e otimização de performance em ambientes Google Cloud.</p>
+              <a href="#stack" class="pillar-card__link">Ver stack &rsaquo;</a>
+            </div>
+            <div class="pillar-card__icon">
+              <i class="fas fa-database"></i>
+            </div>
+          </article>
+
+          <!-- Card 3 -->
+          <article class="hero-pillar-card">
+            <div class="pillar-card__content">
+              <h3>Analytics &amp; BI</h3>
+              <p>Estruturação de métricas e dashboards interativos focados em inteligência de negócios.</p>
+              <a href="#projetos" class="pillar-card__link">Explorar &rsaquo;</a>
+            </div>
+            <div class="pillar-card__icon">
+              <i class="fas fa-chart-line"></i>
+            </div>
+          </article>
+
         </div>
       </div>
-
-      <!-- Lado Esquerdo: Saudação e Nome -->
-      <div class="intro__left">
-        <p class="intro__hello">Bem vindo(a)! Sou</p>
-        <h1 class="intro__name" aria-label="ANIBEserra">
-          <span class="intro__line">ANIBE</span>
-          <span class="intro__line intro__line--alt">SERRA</span>
-        </h1>
-        <div class="intro__actions">
-          <a class="btn btn--accent" href="#projetos">Ver projetos</a>
-          <a class="btn btn--ghost" href="assets/cv/Curriculo.pdf" download>Currículo ↓</a>
-        </div>
-      </div>
-
-      <!-- Lado Direito: Cargo e Descrição -->
-      <div class="intro__right">
-        <p class="intro__label">Data & AI Engineer · Cientista de Dados</p>
-        <p class="intro__role">
-          <span class="intro__swap">
-            <span>Pipelines &amp; ETL</span>
-            <span>BigQuery &amp; SQL</span>
-            <span>Analytics &amp; BI</span>
-          </span>
-        </p>
-        <p class="intro__summary">Desenvolvo soluções robustas de dados de ponta a ponta: pipelines automatizados, arquiteturas eficientes e dashboards analíticos para suporte à decisão.</p>
-      </div>
-
-      <!-- Redes Sociais -->
-      <div class="intro__social">
-        <a href="https://github.com/ANIBEserra" target="_blank" rel="noopener" aria-label="GitHub">
-          <i class="fab fa-github"></i>
-        </a>
-        <a href="https://linkedin.com" target="_blank" rel="noopener" aria-label="LinkedIn">
-          <i class="fab fa-linkedin"></i>
-        </a>
-        <a href="mailto:seu-email@exemplo.com" aria-label="E-mail">
-          <i class="fas fa-envelope"></i>
-        </a>
-      </div>
-
-      <a class="intro__hint" href="#sobre">Role para conhecer ↓</a>
     </section>
 
-<!-- ===== Sobre Mim / Perfil Profissional (Deck de Cards) ===== -->
+    <!-- ===== Sobre Mim / Perfil Profissional (Deck de Cards) ===== -->
     <section class="about" id="sobre">
       <div class="about__copy">
         <h2 class="section-title">Sobre mim</h2>
         <p class="about__text">
-          Sou engenheira de dados focada em construir soluções robustas de ponta a ponta. Atuo na modelagem e automação de pipelines de dados, garantindo alta eficiência no processamento de grandes volumes de informações e estruturando dashboards analíticos que transformam dados complexos em decisões estratégicas.
+          Sou cientista de dados com habilidades em análise exploratória, modelagem preditiva e soluções orientadas a dados e Inteligência Artificial. Na prática, combino automações com Python, APIs e low code a uma base de conhecimento em engenharia e arquitetura em cloud e governança de dados para transformar dados em decisões confiáveis.
         </p>
       </div>
 
@@ -80,24 +104,20 @@
       <div class="about-deck-wrapper">
         <div class="about-deck" id="aboutDeck">
           
-          <!-- Card 01: Formação & Acadêmico -->
+          <!-- Card 01: Foco & Trajetória -->
           <article class="about__card active" style="--card-order: 0;">
-            <div class="card-header-badge">📌 Formação Principal</div>
-            <p class="label">Formação &amp; Acadêmico</p>
+            <div class="card-header-badge">📌 Foco &amp; Trajetória</div>
+            <p class="label">Atuação &amp; Evolução Contínua</p>
             <ol class="timeline">
               <li>
                 <span class="timeline__period">Atual</span>
                 <div>
-                  <h3>Engenharia de Dados &amp; BI</h3>
-                  <p class="timeline__role">Especialização &amp; Projetos Práticos</p>
-                  <p>Foco em arquiteturas de dados modernas, GCP, BigQuery e otimização de fluxos analíticos.</p>
+                  <h3>Ciência de Dados, Arquitetura &amp; Governança</h3>
+                  <p class="timeline__role">Análise, Predição, Cloud &amp; Projetos Práticos</p>
+                  <p>Exploração e predição de dados, automações com Python, APIs e low code, projetos em cloud, arquitetura medalhão, qualidade, catálogo, inventário e dicionários de dados.</p>
                 </div>
               </li>
             </ol>
-            <div class="deck-footer">
-              <span class="deck-counter">Card 1 de 2</span>
-              <span class="deck-hint">Deslize para trocar 👉</span>
-            </div>
           </article>
 
           <!-- Card 02: Principais Competências, Idiomas e Cursos -->
@@ -105,18 +125,13 @@
             <div class="card-header-badge">📌 Competências &amp; Idiomas</div>
             <p class="label">Principais Competências</p>
             <ul class="certs">
-              <li><span class="certs__org">Cloud &amp; Big Data</span> <span class="certs__name">Google Cloud Platform, BigQuery, SQL Avançado</span> <em>Core</em></li>
-              <li><span class="certs__org">Engenharia</span> <span class="certs__name">Pipelines ETL/ELT, Modelagem de Dados, Python</span> <em>Automação</em></li>
-              <li><span class="certs__org">Analytics</span> <span class="certs__name">Data Viz, Dashboards de Monitoramento, BI</span> <em>Insights</em></li>
+              <li><span class="certs__org">Ciência &amp; Análise</span> <span class="certs__name">Análise Exploratória, Modelagem Preditiva, IA &amp; Data Viz</span> <em>Predição</em></li>
+              <li><span class="certs__org">Engenharia &amp; Cloud</span> <span class="certs__name">GCP, Arquitetura Medalhão, Pipelines, Python, APIs &amp; Low Code</span> <em>Automação</em></li>
+              <li><span class="certs__org">Governança</span> <span class="certs__name">Qualidade de Dados, Catálogo, Inventário &amp; Dicionário de Dados</span> <em>Confiabilidade</em></li>
             </ul>
 
             <p class="about__sub">Idiomas</p>
-            <p class="langs">Português nativo, inglês técnico para documentação e desenvolvimento.</p>
-            
-            <div class="deck-footer">
-              <span class="deck-counter">Card 2 de 2</span>
-              <span class="deck-hint">Deslize para trocar 👉</span>
-            </div>
+            <p class="langs">Português nativo, inglês.</p>
           </article>
 
         </div>
@@ -129,87 +144,79 @@
       </div>
     </section>
 
-<!-- ===== Meu Dia a Dia e Interesses (Stacked Cards) ===== -->
-    <section class="services" id="dia-a-dia">
+    <!-- ===== Meu Dia a Dia & Interesses ===== -->
+    <section class="services" id="interesses">
       <div class="services__inner">
-        <h2 class="label">Meu dia a dia &amp; Interesses</h2>
+        <p class="label">Meu dia a dia &amp; Interesses</p>
         <p class="services__intro">
-          Combino análise técnica de dados, governança corporativa, engenharia em nuvem e experimentos com inteligência artificial para construir soluções de impacto.
+          Dia a dia de muita experimentação: testar hipóteses, lapidar leituras e ideias em dados e IA e aplicar em soluções funcionais e bem fundamentadas.
         </p>
 
         <div class="services__stack">
           <!-- Card 01 -->
-          <article class="service-card" style="--card-index: 1;">
+          <article class="service-card" style="--card-index: 0;">
             <span class="service-card__num">01</span>
-            <div class="service-card__content">
-              <h3 class="service-card__title">Governança &amp; Qualidade de Dados</h3>
+            <div>
+              <h3 class="service-card__title">Exploração Analítica, Predição &amp; IA</h3>
               <p class="service-card__desc">
-                Coleta, organização e higienização de bases corporativas volumosas. Mapeamento da linhagem de dados no ecossistema de backoffice (Lead-to-Cash), identificação de gargalos e estruturação de Data Catalogs e dicionários funcionais no Confluence.
+                Na rotina de trabalho e estudos, exploro padrões em dados, avalio abordagens preditivas e acompanho evoluções de IA para transformar análises em caminhos práticos que ajudem na tomada de decisão.
               </p>
               <ul class="chips">
-                <li>Data Governance</li><li>Lead-to-Cash</li><li>Data Catalog</li><li>Confluence</li><li>Qualidade de Dados</li>
+                <li>Análise Exploratória de Dados</li>
+                <li>Predição</li>
+                <li>IA</li>
               </ul>
             </div>
             <div class="service-card__media">
               <div class="media-box">
-                <i class="fas fa-shield-alt"></i>
+                <i class="fas fa-chart-line"></i>
               </div>
             </div>
           </article>
 
           <!-- Card 02 -->
-          <article class="service-card" style="--card-index: 2;">
+          <article class="service-card" style="--card-index: 1;">
             <span class="service-card__num">02</span>
-            <div class="service-card__content">
-              <h3 class="service-card__title">Business Intelligence &amp; Dashboards</h3>
+            <div>
+              <h3 class="service-card__title">Arquitetura em Cloud, Pipelines &amp; Automação</h3>
               <p class="service-card__desc">
-                Desenvolvimento do ciclo completo no Power BI e Looker Studio. Construção de KPIs e OKRs com atualização incremental, RLS (Row-Level Security), DAX avançado e relatórios automatizados via Google Apps Script.
+                Projetos de arquitetura medalhão, Data Lakes e Lakehouses com GCP, Python e APIs para testes e monitoramento de pipelines de dados em busca de rotinas mais fluidas e confiáveis — testando melhorias que reduzam atrito operacional no trabalho.
               </p>
               <ul class="chips">
-                <li>Power BI</li><li>Looker Studio</li><li>DAX</li><li>RLS</li><li>Apps Script</li><li>KPIs / OKRs</li>
+                <li>Cloud</li>
+                <li>Medallion Architecture</li>
+                <li>Python</li>
+                <li>APIs</li>
+                <li>CI/CD</li>
+                <li>Versionamento de Código</li>
               </ul>
             </div>
             <div class="service-card__media">
               <div class="media-box">
-                <i class="fas fa-chart-pie"></i>
+                <i class="fas fa-layer-group"></i>
               </div>
             </div>
           </article>
 
           <!-- Card 03 -->
-          <article class="service-card" style="--card-index: 3;">
+          <article class="service-card" style="--card-index: 2;">
             <span class="service-card__num">03</span>
-            <div class="service-card__content">
-              <h3 class="service-card__title">Engenharia Cloud &amp; SQL Avançado</h3>
+            <div>
+              <h3 class="service-card__title">Governança &amp; Qualidade </h3>
               <p class="service-card__desc">
-                Ingestão, organização e tratamento de dados brutos em ambiente GCP (BigQuery e Cloud Storage). Escrita e otimização de consultas SQL complexas (CTEs, Window Functions, Stored Procedures) e pipelines ETL/ELT.
+                No cotidiano, levo o olhar de governança para perto das entregas — validação automatizada de qualidade de dados e monitoramento, linhagem, catálogos, inventários e dicionários para dados claros e com menos ruído.
               </p>
               <ul class="chips">
-                <li>GCP BigQuery</li><li>Databricks (PySpark)</li><li>SQL Server</li><li>PostgreSQL</li><li>Pipelines ETL/ELT</li>
+                <li>DAMA DM-BOK</li>
+                <li>Qualidade de Dados</li>
+                <li>Catálogo de Dados</li>
+                <li>Linhagem</li>
+                <li>Monitoramento</li>
               </ul>
             </div>
             <div class="service-card__media">
               <div class="media-box">
-                <i class="fas fa-database"></i>
-              </div>
-            </div>
-          </article>
-
-          <!-- Card 04 -->
-          <article class="service-card" style="--card-index: 4;">
-            <span class="service-card__num">04</span>
-            <div class="service-card__content">
-              <h3 class="service-card__title">IA Generativa, RAG &amp; Automação</h3>
-              <p class="service-card__desc">
-                Construção de aplicações interativas com agentes de IA e RAG (Retrieval-Augmented Generation). Automação de rotinas em Python (web scraping e consumo de APIs REST) e fluxos em plataformas No-Code como N8N e Make.
-              </p>
-              <ul class="chips">
-                <li>Python</li><li>Streamlit</li><li>RAG &amp; LLMs</li><li>N8N / Make</li><li>APIs REST</li>
-              </ul>
-            </div>
-            <div class="service-card__media">
-              <div class="media-box">
-                <i class="fas fa-robot"></i>
+                <i class="fas fa-book-open"></i>
               </div>
             </div>
           </article>
@@ -217,7 +224,7 @@
       </div>
     </section>
 
-<!-- ===== Experiência / Carreira ===== -->
+    <!-- ===== Experiência / Carreira ===== -->
     <section class="xp" id="experiencia">
       <h2 class="section-title" data-reveal="lines">Experiência</h2>
       
@@ -228,24 +235,23 @@
             <span class="job__period">01/2026 - Atual</span>
             <span class="job__main">
               <span class="job__company">Equifax | Boa Vista</span>
-              <span class="job__role">Junior Data Governance Analyst / Analista de Dados</span>
+              <span class="job__role">Analista de Governança de Dados Júnior</span>
             </span>
-            <span class="job__summary">Coleta, organização e análise de grandes volumes de dados no ecossistema Big Data corporativo.</span>
+            <span class="job__summary">Qualidade e governança aplicadas a fluxos de dados, monitoramento de pipelines e alertas automatizados.</span>
             <span class="job__toggle" aria-hidden="true"></span>
-            <span class="sr-only">Ver tudo o que fiz na Equifax</span>
+            <span class="sr-only">Detalhes da experiência na Equifax</span>
           </button>
           
-          <div class="job__panel" id="job-equifax" role="region" aria-label="O que fiz na Equifax">
+          <div class="job__panel" id="job-equifax" role="region" aria-label="Atuação na Equifax">
             <div class="job__panel-inner">
               <ul class="job__list">
-                <li><strong>Consistência e Confiabilidade:</strong> <span>Coleta, organização e análise de grandes volumes de dados no ecossistema Big Data corporativo, garantindo a consistência, integridade e confiabilidade dos ativos analíticos[cite: 10].</span></li>
-                <li><strong>Dashboards Executivos:</strong> <span>Desenvolvimento de painéis executivos e relatórios de acompanhamento de indicadores no Looker Studio e Google Apps Script[cite: 10].</span></li>
-                <li><strong>Qualidade de Dados:</strong> <span>Aplicação de regras de qualidade de dados e algoritmos de similaridade para identificação, higienização e tratamento de inconsistências[cite: 10].</span></li>
-                <li><strong>Linhagem e Backoffice:</strong> <span>Mapeamento da linhagem de dados no ecossistema de backoffice (Lead-to-Cash), identificando gargalos operacionais e garantindo rastreabilidade[cite: 10].</span></li>
-                <li><strong>Data Catalog:</strong> <span>Elaboração de documentações funcionais, dicionários de dados e estruturação do Data Catalog no Confluence[cite: 10].</span></li>
+                <li><strong>Qualidade nos Fluxos de Dados:</strong> <span>Aplicação de regras de qualidade de dados e algoritmos de similaridade em bases Big Data para barrar inconsistências, duplicidades e falhas antes que afetem processos e análises.</span></li>
+                <li><strong>Observabilidade, Indicadores e Alertas:</strong> <span>Estruturação de painéis, métricas de saúde dos dados e alertas automáticos via Looker Studio e Google Apps Script para detectar desvios nos fluxos e agilizar correções.</span></li>
+                <li><strong>Linhagem e Fluxo Operacional:</strong> <span>Mapeamento da linhagem de dados no processo Lead-to-Cash para rastrear origens, dependências e gargalos, elevando a confiabilidade dos dados que circulam no pipeline.</span></li>
+                <li><strong>Catálogo, Dicionários e Padrões:</strong> <span>Manutenção de dicionários e catálogos de dados para padronizar definições e regras de negócio, reduzindo ambiguidade e retrabalho entre áreas técnicas e de negócio.</span></li>
               </ul>
               <ul class="job__tags">
-                <li>Big Data</li><li>Looker Studio</li><li>Google Apps Script</li><li>Data Governance</li><li>Confluence</li>
+                <li>Data Quality</li><li>Data Governance</li><li>Data Lineage</li><li>Looker Studio</li><li>Google Apps Script</li><li>Big Data</li><li>GCP</li>
               </ul>
             </div>
           </div>
@@ -259,20 +265,20 @@
               <span class="job__company">Visionary</span>
               <span class="job__role">Analista de Solução em Dados</span>
             </span>
-            <span class="job__summary">Ingestão e tratamento de dados em GCP, estruturando bases analíticas e pipelines para inteligência de mercado.</span>
+            <span class="job__summary">Pipelines ETL/ELT em GCP, integração de APIs e bancos, e automação com Python e N8N/Make.</span>
             <span class="job__toggle" aria-hidden="true"></span>
-            <span class="sr-only">Ver tudo o que fiz na Visionary</span>
+            <span class="sr-only">Detalhes da experiência na Visionary</span>
           </button>
           
-          <div class="job__panel" id="job-visionary" role="region" aria-label="O que fiz na Visionary">
+          <div class="job__panel" id="job-visionary" role="region" aria-label="Atuação na Visionary">
             <div class="job__panel-inner">
               <ul class="job__list">
-                <li><strong>Ambiente GCP:</strong> <span>Ingestão, organização e tratamento de dados brutos em BigQuery e Cloud Storage, estruturando bases analíticas e pipelines[cite: 11].</span></li>
-                <li><strong>Automação com Python e N8N:</strong> <span>Desenvolvimento de scripts em Python e fluxos em plataformas de integração (N8N/Make) para eliminação de tarefas manuais e otimização de KPIs[cite: 11].</span></li>
-                <li><strong>Integração ETL/ELT:</strong> <span>Construção e sustentação de pipelines integrando APIs REST e bancos de dados relacionais e NoSQL (PostgreSQL e Firebase)[cite: 11].</span></li>
+                <li><strong>Arquitetura e Bases no GCP:</strong> <span>Estruturação da ingestão, organização e tratamento de dados brutos no BigQuery e Cloud Storage para alimentar bases analíticas prontas para consumo.</span></li>
+                <li><strong>Pipelines ETL/ELT e Integrações:</strong> <span>Construção e sustentação de pipelines conectando APIs REST e bancos relacionais e NoSQL (PostgreSQL e Firebase), garantindo fluxo contínuo de dados entre sistemas.</span></li>
+                <li><strong>Automação de Fluxos:</strong> <span>Desenvolvimento de scripts em Python e fluxos no N8N e Make para automatizar rotinas manuais, reduzir falhas operacionais e acelerar a atualização de indicadores.</span></li>
               </ul>
               <ul class="job__tags">
-                <li>BigQuery</li><li>GCP</li><li>Python</li><li>N8N / Make</li><li>PostgreSQL</li>
+                <li>ETL / ELT</li><li>BigQuery</li><li>Cloud Storage</li><li>Python</li><li>APIs REST</li><li>PostgreSQL</li><li>Firebase</li><li>N8N / Make</li>
               </ul>
             </div>
           </div>
@@ -283,23 +289,23 @@
           <button class="job__head" type="button" aria-expanded="false" aria-controls="job-jc" onclick="toggleJob(this)">
             <span class="job__period">12/2024 - 12/2025</span>
             <span class="job__main">
-              <span class="job__company">J&C Gestão de Riscos</span>
+              <span class="job__company">J&amp;C Gestão de Riscos</span>
               <span class="job__role">Assistente de Dados</span>
             </span>
-            <span class="job__summary">Escrita e otimização de consultas SQL avançadas e desenvolvimento no Power BI.</span>
+            <span class="job__summary">Modelagem dimensional, otimização de SQL Server e camadas analíticas com carga incremental.</span>
             <span class="job__toggle" aria-hidden="true"></span>
-            <span class="sr-only">Ver tudo o que fiz na J&C Gestão de Riscos</span>
+            <span class="sr-only">Detalhes da experiência na J&amp;C Gestão de Riscos</span>
           </button>
           
-          <div class="job__panel" id="job-jc" role="region" aria-label="O que fiz na J&C Gestão de Riscos">
+          <div class="job__panel" id="job-jc" role="region" aria-label="Atuação na J&amp;C Gestão de Riscos">
             <div class="job__panel-inner">
               <ul class="job__list">
-                <li><strong>Otimização de Consultas SQL:</strong> <span>Escrita de CTEs, Window Functions, Joins, Stored Procedures e Views no SQL Server, reduzindo o tempo de carregamento de relatórios[cite: 11].</span></li>
-                <li><strong>Data Visualization:</strong> <span>Desenvolvimento do ciclo completo no Microsoft Power BI com KPIs, OKRs, atualização incremental e RLS[cite: 11].</span></li>
-                <li><strong>Modelagem de Dados:</strong> <span>Modelagem relacional e dimensional para estruturação de bases analíticas focadas em suporte financeiro e estratégico[cite: 11].</span></li>
+                <li><strong>Modelagem Relacional e Dimensional:</strong> <span>Estruturação de tabelas fato e dimensão para organizar bases analíticas, garantindo integridade e consistência para áreas estratégicas.</span></li>
+                <li><strong>Performance e Rotinas em SQL Server:</strong> <span>Desenvolvimento e otimização de queries (CTEs, Window Functions, Joins), Views e Stored Procedures, reduzindo o tempo de processamento e carregamento dos dados.</span></li>
+                <li><strong>Cargas Incrementais e Camada Analítica:</strong> <span>Implementação de modelos no Power BI com atualização incremental, regras de segurança (RLS) e KPIs/OKRs, diminuindo custo de processamento e dando autonomia às áreas.</span></li>
               </ul>
               <ul class="job__tags">
-                <li>SQL Server</li><li>Power BI</li><li>DAX</li><li>Modelagem Dimensional</li><li>Scrum/Kanban</li>
+                <li>SQL Server</li><li>Modelagem Dimensional</li><li>Stored Procedures</li><li>Carga Incremental</li><li>Power BI / DAX</li><li>RLS</li>
               </ul>
             </div>
           </div>
@@ -311,22 +317,22 @@
             <span class="job__period">07/2024 - 12/2024</span>
             <span class="job__main">
               <span class="job__company">Ladeira Armarinhos</span>
-              <span class="job__role">Estagiária em Análise de Dados</span>
+              <span class="job__role">Estágio em Análise de Dados</span>
             </span>
-            <span class="job__summary">Extração de dados de e-commerce e inventário via ERP SAP Business One HANA.</span>
+            <span class="job__summary">Extração SQL no SAP HANA, pré-processamento com Python e apoio a indicadores de estoque e vendas.</span>
             <span class="job__toggle" aria-hidden="true"></span>
-            <span class="sr-only">Ver tudo o que fiz na Ladeira Armarinhos</span>
+            <span class="sr-only">Detalhes da experiência na Ladeira Armarinhos</span>
           </button>
           
-          <div class="job__panel" id="job-ladeira" role="region" aria-label="O que fiz na Ladeira Armarinhos">
+          <div class="job__panel" id="job-ladeira" role="region" aria-label="Atuação na Ladeira Armarinhos">
             <div class="job__panel-inner">
               <ul class="job__list">
-                <li><strong>Extração de Dados SAP:</strong> <span>Coleta de dados transacionais de e-commerce, vendas e inventário provenientes do ERP SAP Business One HANA através de SQL[cite: 11].</span></li>
-                <li><strong>Automação em Python:</strong> <span>Desenvolvimento de scripts automatizados (Pandas e web scraping com Selenium) para limpeza e pré-processamento de bases operacionais[cite: 11].</span></li>
-                <li><strong>Relatórios de KPIs:</strong> <span>Criação de dashboards no Power BI e Excel para acompanhamento de indicadores comerciais, faturamento e giro de estoque[cite: 11].</span></li>
+                <li><strong>Extração Transacional via SQL:</strong> <span>Extração de dados de e-commerce, vendas e inventário do ERP SAP Business One HANA para alimentar bases analíticas e operacionais.</span></li>
+                <li><strong>Coleta e Tratamento em Python:</strong> <span>Automação de coletas (Selenium) e rotinas de limpeza e padronização (Pandas) para reduzir trabalho manual na preparação das bases.</span></li>
+                <li><strong>Indicadores de Estoque e Operação:</strong> <span>Criação e manutenção de relatórios no Power BI focados em giro de estoque, vendas e faturamento, dando mais visibilidade ao acompanhamento diário.</span></li>
               </ul>
               <ul class="job__tags">
-                <li>SAP HANA</li><li>Python (Pandas)</li><li>Selenium</li><li>Power BI</li><li>Excel</li>
+                <li>SQL</li><li>SAP HANA</li><li>Python (Pandas)</li><li>Selenium</li><li>Power BI</li><li>Excel</li>
               </ul>
             </div>
           </div>
@@ -334,7 +340,7 @@
       </div>
     </section>
 
-<!-- ===== Seção de Projetos ===== -->
+    <!-- ===== Seção de Projetos ===== -->
     <section class="work" id="projetos">
       <h2 class="section-title">Projetos</h2>
 
@@ -364,44 +370,44 @@
       <a class="link-arrow" href="https://github.com/ANIBEserra" target="_blank" rel="noopener">Mais no GitHub <span aria-hidden="true">→</span></a>
     </section>
 
-<!-- ===== Seção Stack Tecnológica (Layout Cards Verticais) ===== -->
+    <!-- ===== Seção Stack Tecnológica (Layout Cards Verticais) ===== -->
     <section class="stack" id="stack">
       <h2 class="section-title">Stack Tecnológica &amp; Ferramentas</h2>
 
       <div class="stack-container">
         <div class="stack-track">
           
-          <!-- Card 1: Cloud & Big Data -->
+          <!-- Card 1: Ciência de Dados & Analytics -->
           <article class="stack-card">
             <div class="stack-card__header">
-              <span class="stack-card__tag">ENGINEERING</span>
-              <h3 class="stack-card__title">Cloud &amp; Big Data</h3>
+              <span class="stack-card__tag">DATA SCIENCE &amp; BI</span>
+              <h3 class="stack-card__title">Análise, Predição &amp; Viz</h3>
               <ul class="stack-card__list">
-                <li><span class="check-icon">✓</span> GCP (BigQuery, Cloud Storage)</li>
-                <li><span class="check-icon">✓</span> Databricks &amp; PySpark</li>
-                <li><span class="check-icon">✓</span> SQL Avançado &amp; CTEs</li>
-                <li><span class="check-icon">✓</span> Python (Pandas, APIs REST)</li>
+                <li><span class="check-icon">✓</span> Análise Exploratória &amp; Predição</li>
+                <li><span class="check-icon">✓</span> Experimentos &amp; Soluções com IA</li>
+                <li><span class="check-icon">✓</span> Power BI (DAX, RLS, Incremental)</li>
+                <li><span class="check-icon">✓</span> Looker Studio, KPIs &amp; Alertas</li>
               </ul>
             </div>
             <div class="stack-card__preview preview--purple">
-              <div class="preview-badge">DATA LAKEHOUSE</div>
+              <div class="preview-badge">INSIGHTS &amp; IA</div>
             </div>
           </article>
 
-          <!-- Card 2: Analytics & Data Viz (Destaque Lilás) -->
+          <!-- Card 2: Engenharia & Cloud (Destaque) -->
           <article class="stack-card stack-card--featured">
             <div class="stack-card__header">
-              <span class="stack-card__tag">BUSINESS INTEL</span>
-              <h3 class="stack-card__title">Analytics &amp; Data Viz</h3>
+              <span class="stack-card__tag">DATA ENGINEERING</span>
+              <h3 class="stack-card__title">Cloud, Pipelines &amp; SQL</h3>
               <ul class="stack-card__list">
-                <li><span class="check-icon">✓</span> Power BI (DAX, RLS, Incremental)</li>
-                <li><span class="check-icon">✓</span> Looker Studio Executivo</li>
-                <li><span class="check-icon">✓</span> Dashboards de KPIs &amp; OKRs</li>
-                <li><span class="check-icon">✓</span> Google Apps Script</li>
+                <li><span class="check-icon">✓</span> GCP (Pub/Sub, Cloud Storage, Cloud Composer, BigQuery)</li>
+                <li><span class="check-icon">✓</span> Arquitetura Medalhão &amp; ETL/ELT</li>
+                <li><span class="check-icon">✓</span> SQL (CTEs, Window Functions, Stored Procedures, Views )</li>
+                <li><span class="check-icon">✓</span> Integração via APIs REST</li>
               </ul>
             </div>
             <div class="stack-card__preview preview--featured">
-              <div class="preview-badge">DASHBOARDS</div>
+              <div class="preview-badge">PIPELINES &amp; GCP</div>
             </div>
           </article>
 
@@ -411,31 +417,31 @@
               <span class="stack-card__tag">GOVERNANCE</span>
               <h3 class="stack-card__title">Governança &amp; Qualidade</h3>
               <ul class="stack-card__list">
-                <li><span class="check-icon">✓</span> Data Governance &amp; Linhagem</li>
-                <li><span class="check-icon">✓</span> Catalogação &amp; Dicionários</li>
+                <li><span class="check-icon">✓</span> Regras e validações de Qualidade &amp; Similaridade</li>
+                <li><span class="check-icon">✓</span> Linhagem de Dados &amp; Rastreio</li>
+                <li><span class="check-icon">✓</span> Catálogo de Dados, Inventário &amp; Dicionários</li>
                 <li><span class="check-icon">✓</span> Modelagem Relacional &amp; Dimensional</li>
-                <li><span class="check-icon">✓</span> Higienização &amp; Acurácia</li>
               </ul>
             </div>
             <div class="stack-card__preview preview--dark">
-              <div class="preview-badge">DATA CATALOG</div>
+              <div class="preview-badge">DATA QUALITY</div>
             </div>
           </article>
 
           <!-- Card 4: Automação & Bancos -->
           <article class="stack-card">
             <div class="stack-card__header">
-              <span class="stack-card__tag">AUTOMATION</span>
+              <span class="stack-card__tag">AUTOMATION &amp; DB</span>
               <h3 class="stack-card__title">Automação &amp; Databases</h3>
               <ul class="stack-card__list">
-                <li><span class="check-icon">✓</span> N8N / Make (Automações)</li>
-                <li><span class="check-icon">✓</span> PostgreSQL, SQL Server, Firebase</li>
-                <li><span class="check-icon">✓</span> CI/CD com Git &amp; GitHub Actions</li>
-                <li><span class="check-icon">✓</span> Scrum / Kanban (Azure DevOps)</li>
+                <li><span class="check-icon">✓</span> Python (Automação &amp; Tratamento)</li>
+                <li><span class="check-icon">✓</span> N8N, Make &amp; Google Apps Script</li>
+                <li><span class="check-icon">✓</span> PostgreSQL, SQL Server &amp; Firebase</li>
+                <li><span class="check-icon">✓</span> Git &amp; Fluxos Ágeis (Scrum/Kanban)</li>
               </ul>
             </div>
             <div class="stack-card__preview preview--blue">
-              <div class="preview-badge">WORKFLOWS</div>
+              <div class="preview-badge">AUTOMATION</div>
             </div>
           </article>
 
@@ -443,13 +449,13 @@
       </div>
     </section>
 
-<!-- ===== Seção Contato / Rodapé ===== -->
+    <!-- ===== Seção Contato / Rodapé ===== -->
     <footer class="footer" id="contato">
       <div class="footer__content">
-        <span class="footer__tag">CONTATO &amp; NETWORKING</span>
+        <span class="footer__tag">CONTATO</span>
         <h2 class="footer__title">Vamos trabalhar juntos?</h2>
         <p class="footer__text">
-          Estou aberta a conexões, novas oportunidades em dados e inovação ou troca de ideias sobre IA.
+          Estou aberta a conexões, novas oportunidades em dados e inovação ou troca de ideias.
         </p>
 
         <div class="footer__actions">
@@ -470,118 +476,184 @@
       </div>
     </footer>
 
+    <!-- Botão Voltar ao Topo -->
+    <button
+      type="button"
+      class="back-to-top"
+      id="backToTop"
+      aria-label="Voltar ao topo da página"
+      title="Voltar ao topo"
+    >
+      <i class="fas fa-arrow-up" aria-hidden="true"></i>
+    </button>
 
-    <script>
-  const deck = document.getElementById('aboutDeck');
-  const dots = document.querySelectorAll('.deck-dots .dot');
-  
-  if (deck) {
-    let startX = 0;
-    let currentX = 0;
-    let isDragging = false;
-    const threshold = 100; // Distância mínima para validar a troca
+<!-- Scroll Suave com Lenis -->
+<script src="https://unpkg.com/lenis@1.3.4/dist/lenis.min.js"></script>
 
-    const getClientX = (e) => e.touches ? e.touches[0].clientX : e.clientX;
+<script>
+  (() => {
+    // 1. Inicialização do Lenis
+    const lenis = typeof Lenis !== 'undefined'
+      ? new Lenis({
+          duration: 1.25,
+          easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+          smoothWheel: true,
+          touchMultiplier: 1.5
+        })
+      : null;
 
-    function handleStart(e) {
-      isDragging = true;
-      startX = getClientX(e);
-      const topCard = deck.querySelector('.about__card');
-      if (topCard) topCard.style.transition = 'none'; // Remove transição para seguir o dedo instantaneamente
-    }
-
-    function handleMove(e) {
-      if (!isDragging) return;
-      currentX = getClientX(e);
-      const diffX = currentX - startX;
-      
-      const topCard = deck.querySelector('.about__card');
-      if (topCard) {
-        // Move o card e aplica uma leve rotação proporcional ao movimento (para esquerda ou direita)
-        const rotation = diffX * 0.05;
-        topCard.style.transform = `translateX(${diffX}px) rotate(${rotation}deg) scale(1)`;
-      }
-    }
-
-    function handleEnd() {
-      if (!isDragging) return;
-      isDragging = false;
-      
-      const diffX = currentX - startX;
-      const topCard = deck.querySelector('.about__card');
-      
-      if (!topCard) return;
-
-      // Restaura a transição suave
-      topCard.style.transition = 'transform 0.5s cubic-bezier(0.25, 1, 0.5, 1), opacity 0.5s ease';
-
-      // Se o arraste passou do limite para qualquer um dos lados
-      if (Math.abs(diffX) > threshold) {
-        // Direção para onde foi (1 para direita, -1 para esquerda)
-        const direction = diffX > 0 ? 1 : -1;
-        
-        // Joga o card para fora da tela na direção do swipe
-        topCard.style.transform = `translateX(${direction * 120}%) rotate(${direction * 15}deg) scale(0.96)`;
-        topCard.style.opacity = '0';
-
-        setTimeout(() => {
-          topCard.style.transform = '';
-          topCard.style.opacity = '';
-          deck.appendChild(topCard); // Vai para o fundo da pilha
-          updateDots();
-        }, 450);
-      } else {
-        // Se não passou do limite, o card volta suavemente para o centro
-        topCard.style.transform = 'translateX(0) rotate(0deg) scale(1)';
-      }
-
-      startX = 0;
-      currentX = 0;
-    }
-
-    function updateDots() {
-      const cards = deck.querySelectorAll('.about__card');
-      dots.forEach((dot, idx) => {
-        if (idx === 0 && cards[0].querySelector('.label').textContent.includes('Formação')) {
-          dot.classList.add('active');
-        } else if (idx === 1 && cards[0].querySelector('.label').textContent.includes('Competências')) {
-          dot.classList.add('active');
-        } else {
-          dot.classList.remove('active');
-        }
-      });
-    }
-
-    // Eventos de Mouse
-    deck.addEventListener('mousedown', handleStart);
-    window.addEventListener('mousemove', handleMove);
-    window.addEventListener('mouseup', handleEnd);
-
-    // Eventos de Touch (Celular / Tablet)
-    deck.addEventListener('touchstart', handleStart, {passive: true});
-    window.addEventListener('touchmove', handleMove, {passive: true});
-    window.addEventListener('touchend', handleEnd);
-  }
-    </script>
-
-    <!-- Lenis Smooth Scroll CDN -->
-    <script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.29/dist/lenis.min.js"></script>
-    <script>
-      const lenis = new Lenis({
-        duration: 1.2,
-        easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-        smoothWheel: true
-      });
-
+    if (lenis) {
       function raf(time) {
         lenis.raf(time);
         requestAnimationFrame(raf);
       }
       requestAnimationFrame(raf);
-    </script>
+    }
 
-      <!-- Script principal do portfólio -->
-    <script src="../ANIBEserra/js/script.js"></script>
+    // 2. Deck interativo da seção Sobre Mim
+    const deck = document.getElementById('aboutDeck');
+    const dots = document.querySelectorAll('.deck-dots .dot');
+
+    if (deck) {
+      let startX = 0;
+      let currentX = 0;
+      let isDragging = false;
+      let isAnimating = false;
+      const threshold = 100;
+
+      const getClientX = (e) => (e.touches && e.touches.length ? e.touches[0].clientX : e.clientX);
+      const getTopCard = () => deck.querySelector('.about__card');
+
+      function updateDots() {
+        const cards = deck.querySelectorAll('.about__card');
+        if (!cards.length || !dots.length) return;
+
+        const firstLabel = cards[0].querySelector('.label')?.textContent || '';
+        const activeIdx = firstLabel.includes('Competências') ? 1 : 0;
+
+        dots.forEach((dot, idx) => {
+          dot.classList.toggle('active', idx === activeIdx);
+        });
+      }
+
+      function cycleCard(direction = 1) {
+        const topCard = getTopCard();
+        if (!topCard || isAnimating) return;
+
+        isAnimating = true;
+        topCard.style.transition = 'transform 0.5s cubic-bezier(0.25, 1, 0.5, 1), opacity 0.5s ease';
+        topCard.style.transform = `translateX(${direction * 120}%) rotate(${direction * 15}deg) scale(0.96)`;
+        topCard.style.opacity = '0';
+
+        setTimeout(() => {
+          topCard.style.transition = 'none';
+          topCard.style.transform = '';
+          topCard.style.opacity = '';
+          deck.appendChild(topCard);
+
+          // Força reflow para retomar a transição do CSS sem trancos
+          void topCard.offsetWidth;
+          topCard.style.transition = '';
+
+          updateDots();
+          isAnimating = false;
+        }, 450);
+      }
+
+      function handleStart(e) {
+        if (isAnimating) return;
+        const topCard = getTopCard();
+        if (!topCard) return;
+
+        isDragging = true;
+        startX = getClientX(e);
+        currentX = startX;
+        topCard.style.transition = 'none';
+      }
+
+      function handleMove(e) {
+        if (!isDragging) return;
+        const topCard = getTopCard();
+        if (!topCard) return;
+
+        currentX = getClientX(e);
+        const diffX = currentX - startX;
+        const rotation = diffX * 0.05;
+        topCard.style.transform = `translateX(${diffX}px) rotate(${rotation}deg) scale(1)`;
+      }
+
+      function handleEnd() {
+        if (!isDragging) return;
+        isDragging = false;
+
+        const topCard = getTopCard();
+        const diffX = currentX - startX;
+        startX = 0;
+        currentX = 0;
+
+        if (!topCard) return;
+
+        if (Math.abs(diffX) > threshold) {
+          cycleCard(diffX > 0 ? 1 : -1);
+        } else {
+          topCard.style.transition = 'transform 0.5s cubic-bezier(0.25, 1, 0.5, 1), opacity 0.5s ease';
+          topCard.style.transform = 'translateX(0) rotate(0deg) scale(1)';
+        }
+      }
+
+      deck.addEventListener('mousedown', handleStart);
+      window.addEventListener('mousemove', handleMove);
+      window.addEventListener('mouseup', handleEnd);
+
+      deck.addEventListener('touchstart', handleStart, { passive: true });
+      window.addEventListener('touchmove', handleMove, { passive: true });
+      window.addEventListener('touchend', handleEnd);
+
+      dots.forEach((dot) => {
+        dot.addEventListener('click', () => {
+          if (!dot.classList.contains('active')) {
+            cycleCard(1);
+          }
+        });
+      });
+
+      updateDots();
+    }
+
+    // 3. Botão Voltar ao Topo compatível com Lenis
+    const backToTopBtn = document.getElementById('backToTop');
+
+    if (backToTopBtn) {
+      const getScrollPosition = () => {
+        if (lenis) {
+          return lenis.scroll ?? lenis.animatedScroll ?? window.scrollY ?? 0;
+        }
+        return window.scrollY || window.pageYOffset || 0;
+      };
+
+      const toggleBackToTop = () => {
+        backToTopBtn.classList.toggle('is-visible', getScrollPosition() > 400);
+      };
+
+      if (lenis && typeof lenis.on === 'function') {
+        lenis.on('scroll', toggleBackToTop);
+      }
+      window.addEventListener('scroll', toggleBackToTop, { passive: true });
+      toggleBackToTop();
+
+      backToTopBtn.addEventListener('click', () => {
+        if (lenis && typeof lenis.scrollTo === 'function') {
+          lenis.scrollTo(0, { immediate: false });
+        } else {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+      });
+    }
+  })();
+</script>
+
+<!-- Script principal do portfólio -->
+<script src="../ANIBEserra/js/script.js"></script>
 
 </body>
 </html>
