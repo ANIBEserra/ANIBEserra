@@ -487,173 +487,173 @@
       <i class="fas fa-arrow-up" aria-hidden="true"></i>
     </button>
 
-<!-- Scroll Suave com Lenis -->
-<script src="https://unpkg.com/lenis@1.3.4/dist/lenis.min.js"></script>
+    <!-- Scroll Suave com Lenis -->
+    <script src="https://unpkg.com/lenis@1.3.4/dist/lenis.min.js"></script>
 
-<script>
-  (() => {
-    // 1. Inicialização do Lenis
-    const lenis = typeof Lenis !== 'undefined'
-      ? new Lenis({
-          duration: 1.25,
-          easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-          smoothWheel: true,
-          touchMultiplier: 1.5
-        })
-      : null;
+    <script>
+      (() => {
+        // 1. Inicialização do Lenis
+        const lenis = typeof Lenis !== 'undefined'
+          ? new Lenis({
+              duration: 1.25,
+              easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+              smoothWheel: true,
+              touchMultiplier: 1.5
+            })
+          : null;
 
-    if (lenis) {
-      function raf(time) {
-        lenis.raf(time);
-        requestAnimationFrame(raf);
-      }
-      requestAnimationFrame(raf);
-    }
+        if (lenis) {
+          function raf(time) {
+            lenis.raf(time);
+            requestAnimationFrame(raf);
+          }
+          requestAnimationFrame(raf);
+        }
 
-    // 2. Deck interativo da seção Sobre Mim
-    const deck = document.getElementById('aboutDeck');
-    const dots = document.querySelectorAll('.deck-dots .dot');
+        // 2. Deck interativo da seção Sobre Mim
+        const deck = document.getElementById('aboutDeck');
+        const dots = document.querySelectorAll('.deck-dots .dot');
 
-    if (deck) {
-      let startX = 0;
-      let currentX = 0;
-      let isDragging = false;
-      let isAnimating = false;
-      const threshold = 100;
+        if (deck) {
+          let startX = 0;
+          let currentX = 0;
+          let isDragging = false;
+          let isAnimating = false;
+          const threshold = 100;
 
-      const getClientX = (e) => (e.touches && e.touches.length ? e.touches[0].clientX : e.clientX);
-      const getTopCard = () => deck.querySelector('.about__card');
+          const getClientX = (e) => (e.touches && e.touches.length ? e.touches[0].clientX : e.clientX);
+          const getTopCard = () => deck.querySelector('.about__card');
 
-      function updateDots() {
-        const cards = deck.querySelectorAll('.about__card');
-        if (!cards.length || !dots.length) return;
+          function updateDots() {
+            const cards = deck.querySelectorAll('.about__card');
+            if (!cards.length || !dots.length) return;
 
-        const firstLabel = cards[0].querySelector('.label')?.textContent || '';
-        const activeIdx = firstLabel.includes('Competências') ? 1 : 0;
+            const firstLabel = cards[0].querySelector('.label')?.textContent || '';
+            const activeIdx = firstLabel.includes('Competências') ? 1 : 0;
 
-        dots.forEach((dot, idx) => {
-          dot.classList.toggle('active', idx === activeIdx);
-        });
-      }
+            dots.forEach((dot, idx) => {
+              dot.classList.toggle('active', idx === activeIdx);
+            });
+          }
 
-      function cycleCard(direction = 1) {
-        const topCard = getTopCard();
-        if (!topCard || isAnimating) return;
+          function cycleCard(direction = 1) {
+            const topCard = getTopCard();
+            if (!topCard || isAnimating) return;
 
-        isAnimating = true;
-        topCard.style.transition = 'transform 0.5s cubic-bezier(0.25, 1, 0.5, 1), opacity 0.5s ease';
-        topCard.style.transform = `translateX(${direction * 120}%) rotate(${direction * 15}deg) scale(0.96)`;
-        topCard.style.opacity = '0';
+            isAnimating = true;
+            topCard.style.transition = 'transform 0.5s cubic-bezier(0.25, 1, 0.5, 1), opacity 0.5s ease';
+            topCard.style.transform = `translateX(${direction * 120}%) rotate(${direction * 15}deg) scale(0.96)`;
+            topCard.style.opacity = '0';
 
-        setTimeout(() => {
-          topCard.style.transition = 'none';
-          topCard.style.transform = '';
-          topCard.style.opacity = '';
-          deck.appendChild(topCard);
+            setTimeout(() => {
+              topCard.style.transition = 'none';
+              topCard.style.transform = '';
+              topCard.style.opacity = '';
+              deck.appendChild(topCard);
 
-          // Força reflow para retomar a transição do CSS sem trancos
-          void topCard.offsetWidth;
-          topCard.style.transition = '';
+              // Força reflow para retomar a transição do CSS sem trancos
+              void topCard.offsetWidth;
+              topCard.style.transition = '';
+
+              updateDots();
+              isAnimating = false;
+            }, 450);
+          }
+
+          function handleStart(e) {
+            if (isAnimating) return;
+            const topCard = getTopCard();
+            if (!topCard) return;
+
+            isDragging = true;
+            startX = getClientX(e);
+            currentX = startX;
+            topCard.style.transition = 'none';
+          }
+
+          function handleMove(e) {
+            if (!isDragging) return;
+            const topCard = getTopCard();
+            if (!topCard) return;
+
+            currentX = getClientX(e);
+            const diffX = currentX - startX;
+            const rotation = diffX * 0.05;
+            topCard.style.transform = `translateX(${diffX}px) rotate(${rotation}deg) scale(1)`;
+          }
+
+          function handleEnd() {
+            if (!isDragging) return;
+            isDragging = false;
+
+            const topCard = getTopCard();
+            const diffX = currentX - startX;
+            startX = 0;
+            currentX = 0;
+
+            if (!topCard) return;
+
+            if (Math.abs(diffX) > threshold) {
+              cycleCard(diffX > 0 ? 1 : -1);
+            } else {
+              topCard.style.transition = 'transform 0.5s cubic-bezier(0.25, 1, 0.5, 1), opacity 0.5s ease';
+              topCard.style.transform = 'translateX(0) rotate(0deg) scale(1)';
+            }
+          }
+
+          deck.addEventListener('mousedown', handleStart);
+          window.addEventListener('mousemove', handleMove);
+          window.addEventListener('mouseup', handleEnd);
+
+          deck.addEventListener('touchstart', handleStart, { passive: true });
+          window.addEventListener('touchmove', handleMove, { passive: true });
+          window.addEventListener('touchend', handleEnd);
+
+          dots.forEach((dot) => {
+            dot.addEventListener('click', () => {
+              if (!dot.classList.contains('active')) {
+                cycleCard(1);
+              }
+            });
+          });
 
           updateDots();
-          isAnimating = false;
-        }, 450);
-      }
-
-      function handleStart(e) {
-        if (isAnimating) return;
-        const topCard = getTopCard();
-        if (!topCard) return;
-
-        isDragging = true;
-        startX = getClientX(e);
-        currentX = startX;
-        topCard.style.transition = 'none';
-      }
-
-      function handleMove(e) {
-        if (!isDragging) return;
-        const topCard = getTopCard();
-        if (!topCard) return;
-
-        currentX = getClientX(e);
-        const diffX = currentX - startX;
-        const rotation = diffX * 0.05;
-        topCard.style.transform = `translateX(${diffX}px) rotate(${rotation}deg) scale(1)`;
-      }
-
-      function handleEnd() {
-        if (!isDragging) return;
-        isDragging = false;
-
-        const topCard = getTopCard();
-        const diffX = currentX - startX;
-        startX = 0;
-        currentX = 0;
-
-        if (!topCard) return;
-
-        if (Math.abs(diffX) > threshold) {
-          cycleCard(diffX > 0 ? 1 : -1);
-        } else {
-          topCard.style.transition = 'transform 0.5s cubic-bezier(0.25, 1, 0.5, 1), opacity 0.5s ease';
-          topCard.style.transform = 'translateX(0) rotate(0deg) scale(1)';
         }
-      }
 
-      deck.addEventListener('mousedown', handleStart);
-      window.addEventListener('mousemove', handleMove);
-      window.addEventListener('mouseup', handleEnd);
+        // 3. Botão Voltar ao Topo compatível com Lenis
+        const backToTopBtn = document.getElementById('backToTop');
 
-      deck.addEventListener('touchstart', handleStart, { passive: true });
-      window.addEventListener('touchmove', handleMove, { passive: true });
-      window.addEventListener('touchend', handleEnd);
+        if (backToTopBtn) {
+          const getScrollPosition = () => {
+            if (lenis) {
+              return lenis.scroll ?? lenis.animatedScroll ?? window.scrollY ?? 0;
+            }
+            return window.scrollY || window.pageYOffset || 0;
+          };
 
-      dots.forEach((dot) => {
-        dot.addEventListener('click', () => {
-          if (!dot.classList.contains('active')) {
-            cycleCard(1);
+          const toggleBackToTop = () => {
+            backToTopBtn.classList.toggle('is-visible', getScrollPosition() > 400);
+          };
+
+          if (lenis && typeof lenis.on === 'function') {
+            lenis.on('scroll', toggleBackToTop);
           }
-        });
-      });
+          window.addEventListener('scroll', toggleBackToTop, { passive: true });
+          toggleBackToTop();
 
-      updateDots();
-    }
-
-    // 3. Botão Voltar ao Topo compatível com Lenis
-    const backToTopBtn = document.getElementById('backToTop');
-
-    if (backToTopBtn) {
-      const getScrollPosition = () => {
-        if (lenis) {
-          return lenis.scroll ?? lenis.animatedScroll ?? window.scrollY ?? 0;
+          backToTopBtn.addEventListener('click', () => {
+            if (lenis && typeof lenis.scrollTo === 'function') {
+              lenis.scrollTo(0, { immediate: false });
+            } else {
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+          });
         }
-        return window.scrollY || window.pageYOffset || 0;
-      };
+      })();
+    </script>
 
-      const toggleBackToTop = () => {
-        backToTopBtn.classList.toggle('is-visible', getScrollPosition() > 400);
-      };
-
-      if (lenis && typeof lenis.on === 'function') {
-        lenis.on('scroll', toggleBackToTop);
-      }
-      window.addEventListener('scroll', toggleBackToTop, { passive: true });
-      toggleBackToTop();
-
-      backToTopBtn.addEventListener('click', () => {
-        if (lenis && typeof lenis.scrollTo === 'function') {
-          lenis.scrollTo(0, { immediate: false });
-        } else {
-          window.scrollTo({ top: 0, behavior: 'smooth' });
-        }
-      });
-    }
-  })();
-</script>
-
-<!-- Script principal do portfólio -->
-<script src="../ANIBEserra/js/script.js"></script>
+    <!-- Script principal do portfólio -->
+    <script src="../ANIBEserra/js/script.js"></script>
 
 </body>
 </html>

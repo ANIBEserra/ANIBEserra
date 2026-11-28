@@ -7,7 +7,7 @@
     <img src="https://img.shields.io/badge/LinkedIn-0077B5?style=flat-square&logo=linkedin&logoColor=white" alt="LinkedIn" />
   </a>
 
-  <a href="https://anibeserra.github.io/Portifolio/" target="_blank">
+  <a href="https://anibeserra.github.io/ANIBEserra/" target="_blank">
     <img src="https://img.shields.io/badge/Portfolio-7B2CBF?style=flat-square&logo=google-chrome&logoColor=white" alt="Portfolio" />
   </a>
 
